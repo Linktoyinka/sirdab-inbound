@@ -131,9 +131,12 @@ test('the portal switches to Arabic, right to left', async ({ page }) => {
 
 for (const lang of ['en', 'ar']) {
   test(`no sideways scroll in ${lang}`, async ({ page }) => {
+    // 360px is the narrowest common phone; the device presets are wider and hid a table overflow.
+    await page.setViewportSize({ width: 360, height: 760 });
     for (const path of ['/', '/#IB-6820606AC05C', '/#new']) {
       await page.goto(`/?lang=${lang}${path.slice(1)}`);
       await expect(page.locator('h1')).toBeVisible();
+      await page.waitForLoadState('networkidle');
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
       );

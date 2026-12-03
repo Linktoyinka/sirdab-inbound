@@ -229,12 +229,20 @@ export function Detail({
                           {pick(item.name)}
                           <span className={`${s.code} mono`}>{item.code}</span>
                         </th>
-                        <td>{num(l.expected)}</td>
-                        <td>{isCounted(l) ? num(l.received ?? 0) : '–'}</td>
-                        <td data-tone={(l.damaged ?? 0) > 0 ? 'red' : undefined}>
+                        <td data-label={t.detail.expected}>{num(l.expected)}</td>
+                        <td data-label={t.detail.received}>
+                          {isCounted(l) ? num(l.received ?? 0) : '–'}
+                        </td>
+                        <td
+                          data-label={t.detail.damaged}
+                          data-tone={(l.damaged ?? 0) > 0 ? 'red' : undefined}
+                        >
                           {isCounted(l) ? num(l.damaged ?? 0) : '–'}
                         </td>
-                        <td data-tone={diff < 0 ? 'red' : diff > 0 ? 'amber' : undefined}>
+                        <td
+                          data-label={t.detail.difference}
+                          data-tone={diff < 0 ? 'red' : diff > 0 ? 'amber' : undefined}
+                        >
                           {isCounted(l) ? (diff > 0 ? '+' : '') + num(diff) : '–'}
                         </td>
                       </tr>
@@ -244,10 +252,10 @@ export function Detail({
                 <tfoot>
                   <tr>
                     <th scope="row">{t.detail.total}</th>
-                    <td>{num(sum.expected)}</td>
-                    <td>{counted ? num(sum.received) : '–'}</td>
-                    <td>{counted ? num(sum.damaged) : '–'}</td>
-                    <td>
+                    <td data-label={t.detail.expected}>{num(sum.expected)}</td>
+                    <td data-label={t.detail.received}>{counted ? num(sum.received) : '–'}</td>
+                    <td data-label={t.detail.damaged}>{counted ? num(sum.damaged) : '–'}</td>
+                    <td data-label={t.detail.difference}>
                       {counted
                         ? (sum.over - sum.short > 0 ? '+' : '') + num(sum.over - sum.short)
                         : '–'}
