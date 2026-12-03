@@ -44,7 +44,14 @@ function draft(over: Partial<Draft> = {}): Draft {
 describe('reading an inbound', () => {
   it('summarises shortages, damage and sellable units', () => {
     const s = summarise(get(inbounds, 'IB-6820606AC05C').lines);
-    expect(s).toEqual({ expected: 600, received: 588, damaged: 4, short: 12, over: 0, sellable: 584 });
+    expect(s).toEqual({
+      expected: 600,
+      received: 588,
+      damaged: 4,
+      short: 12,
+      over: 0,
+      sellable: 584,
+    });
   });
 
   it('counts overages apart from shortages', () => {
@@ -55,7 +62,12 @@ describe('reading an inbound', () => {
 
   it('works out pallets per SKU, rounding each line up', () => {
     // 250 / 200 per pallet = 2, 480 / 480 = 1
-    expect(pallets([{ skuId: 'cof-khw-1', expected: 250 }, { skuId: 'crd-250', expected: 480 }])).toBe(3);
+    expect(
+      pallets([
+        { skuId: 'cof-khw-1', expected: 250 },
+        { skuId: 'crd-250', expected: 480 },
+      ]),
+    ).toBe(3);
   });
 
   it('puts review and recount inside the quality check step', () => {
@@ -88,7 +100,9 @@ describe('booking', () => {
   it('refuses Fridays, when the network is closed', () => {
     const friday = addDays(TODAY, 2);
     expect(isClosed(friday)).toBe(true);
-    expect(validate(draft({ date: friday }), TODAY, inbounds).map((p) => p.code)).toContain('closed');
+    expect(validate(draft({ date: friday }), TODAY, inbounds).map((p) => p.code)).toContain(
+      'closed',
+    );
     expect(slotsFor(inbounds, 'jed-khumra', friday).every((s) => s.left === 0)).toBe(true);
   });
 
@@ -100,14 +114,22 @@ describe('booking', () => {
   });
 
   it('keeps one temperature class per truck', () => {
-    const d = draft({ lines: [{ skuId: 'cof-khw-1', qty: '10' }, { skuId: 'lbn-1l', qty: '10' }] });
+    const d = draft({
+      lines: [
+        { skuId: 'cof-khw-1', qty: '10' },
+        { skuId: 'lbn-1l', qty: '10' },
+      ],
+    });
     expect(draftTemp(d)).toBe('mixed');
     expect(validate(d, TODAY, inbounds).map((p) => p.code)).toContain('mixedTemps');
   });
 
   it('checks the warehouse can store that temperature', () => {
     const d = draft({ warehouseId: 'ruh-sulay', lines: [{ skuId: 'sam-40', qty: '90' }] });
-    expect(validate(d, TODAY, inbounds)).toContainEqual({ field: 'warehouse', code: 'warehouseTemp' });
+    expect(validate(d, TODAY, inbounds)).toContainEqual({
+      field: 'warehouse',
+      code: 'warehouseTemp',
+    });
   });
 
   it('flags bad quantities and repeated SKUs on their own line', () => {
@@ -126,7 +148,16 @@ describe('booking', () => {
   });
 
   it('builds a scheduled inbound and ignores empty lines', () => {
-    const inb = fromDraft(draft({ lines: [{ skuId: 'cof-khw-1', qty: '250' }, { skuId: '', qty: '' }] }), 'IB-X', NOW);
+    const inb = fromDraft(
+      draft({
+        lines: [
+          { skuId: 'cof-khw-1', qty: '250' },
+          { skuId: '', qty: '' },
+        ],
+      }),
+      'IB-X',
+      NOW,
+    );
     expect(inb.status).toBe('scheduled');
     expect(inb.temp).toBe('dry');
     expect(inb.lines).toHaveLength(1);
@@ -175,7 +206,10 @@ describe('receiving', () => {
 
     let list = reducer(inbounds, { type: 'dispute', id, at: NOW, note: 'Supplier loaded 240' });
     expect(get(list, id).status).toBe('recount');
-    expect(get(list, id).events.at(-1)).toMatchObject({ kind: 'disputed', note: 'Supplier loaded 240' });
+    expect(get(list, id).events.at(-1)).toMatchObject({
+      kind: 'disputed',
+      note: 'Supplier loaded 240',
+    });
 
     list = reducer(list, { type: 'advance', id, at: NOW });
     const inb = get(list, id);
@@ -194,7 +228,9 @@ describe('receiving', () => {
 
   it('cancelled bookings free their dock slot', () => {
     const a = reducer(inbounds, { type: 'cancel', id: 'IB-0D5E2B7F9C18', at: NOW });
-    expect(slotsFor(a, 'ruh-sulay', addDays(TODAY, 1)).find((s) => s.slot === '10:00')?.left).toBe(1);
+    expect(slotsFor(a, 'ruh-sulay', addDays(TODAY, 1)).find((s) => s.slot === '10:00')?.left).toBe(
+      1,
+    );
   });
 
   it('the warehouse cannot move on an inbound waiting for the merchant', () => {

@@ -1,0 +1,336 @@
+.wrap {
+  display: grid;
+  gap: 16px;
+}
+
+.back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.wrap h1 {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.sub {
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 18px;
+  align-items: start;
+}
+
+.sections {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.summaryError {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-weight: 500;
+}
+
+.section {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  margin: 0;
+  padding: 16px 18px 18px;
+}
+
+.section > legend {
+  float: left;
+  width: 100%;
+  margin-bottom: 2px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.field > span:first-child,
+.radioRow legend,
+.slots legend {
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: var(--teal-bright);
+  outline: 2px solid var(--teal-soft);
+}
+
+.field [aria-invalid='true'],
+.slots[data-invalid] .slotTime,
+.slots[data-invalid] .slotLeft {
+  border-color: var(--red);
+}
+
+.hint,
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.error {
+  color: var(--red);
+  font-size: 13px;
+}
+
+.lines {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 120px 40px;
+  gap: 10px;
+  align-items: end;
+}
+
+.line .field:first-child {
+  align-self: start;
+}
+
+.qty input {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.remove {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.remove:hover:not(:disabled) {
+  color: var(--red);
+}
+
+.remove:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.line .field:first-child:has(.hint) ~ .qty,
+.line .field:first-child:has(.hint) ~ .remove {
+  margin-bottom: 24px;
+}
+
+.lineError {
+  grid-column: 1 / -1;
+}
+
+.lineError:empty {
+  display: none;
+}
+
+.add {
+  justify-self: start;
+}
+
+.radioRow,
+.slots {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.radioRow legend,
+.slots legend {
+  margin-bottom: 6px;
+  padding: 0;
+}
+
+.radio {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+
+.radio input {
+  accent-color: var(--teal);
+}
+
+.slotGrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.slot {
+  position: relative;
+  cursor: pointer;
+}
+
+.slot input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.slotTime {
+  display: block;
+  padding: 10px 4px 2px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  text-align: center;
+  font-weight: 600;
+}
+
+.slotLeft {
+  display: block;
+  padding: 0 4px 8px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.slot input:checked ~ .slotTime,
+.slot input:checked ~ .slotLeft {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.slot input:focus-visible ~ .slotTime {
+  outline: 2px solid var(--teal-bright);
+  outline-offset: 2px;
+}
+
+.slot[data-full] {
+  cursor: not-allowed;
+}
+
+.slot[data-full] .slotTime,
+.slot[data-full] .slotLeft {
+  background: var(--line-soft);
+  color: #a0aec0;
+}
+
+.summary {
+  position: sticky;
+  top: 18px;
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px 18px;
+}
+
+.summary h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.summary dl {
+  margin: 6px 0 10px;
+}
+
+.summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.summary dt {
+  color: var(--muted);
+}
+
+.summary dd {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  margin: 0;
+  font-weight: 500;
+  text-align: end;
+}
+
+.submit {
+  display: grid;
+  gap: 8px;
+}
+
+@media (max-width: 1080px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .summary {
+    position: static;
+  }
+
+  .slotGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .line {
+    grid-template-columns: minmax(0, 1fr) 92px 40px;
+  }
+}

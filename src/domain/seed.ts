@@ -1,9 +1,14 @@
-import { addDays, at } from './dates';
+import { addDays, at, isClosed } from './dates';
 import type { Inbound } from './types';
 
 /** Sample inbounds for one merchant, dated around today so the demo always looks current. */
 export function seed(today: string): Inbound[] {
-  const d = (n: number) => addDays(today, n);
+  // Nothing arrives on a Friday: future dates move on a day, past dates move back one.
+  const d = (n: number) => {
+    const day = addDays(today, n);
+    if (!isClosed(day)) return day;
+    return addDays(day, n > 0 ? 1 : -1);
+  };
 
   return [
     {
@@ -16,7 +21,13 @@ export function seed(today: string): Inbound[] {
       transport: 'sirdab',
       status: 'needs_review',
       lines: [
-        { skuId: 'dat-suk-3', expected: 240, received: 228, damaged: 4, plan: { received: 228, damaged: 4, recountFound: 6 } },
+        {
+          skuId: 'dat-suk-3',
+          expected: 240,
+          received: 228,
+          damaged: 4,
+          plan: { received: 228, damaged: 4, recountFound: 6 },
+        },
         { skuId: 'dat-khl-1', expected: 360, received: 360, damaged: 0 },
       ],
       events: [
@@ -37,14 +48,28 @@ export function seed(today: string): Inbound[] {
       transport: 'own',
       status: 'needs_review',
       lines: [
-        { skuId: 'lbn-1l', expected: 96, received: 96, damaged: 7, plan: { received: 96, damaged: 7 } },
+        {
+          skuId: 'lbn-1l',
+          expected: 96,
+          received: 96,
+          damaged: 7,
+          plan: { received: 96, damaged: 7 },
+        },
         { skuId: 'crm-500', expected: 128, received: 132, damaged: 0 },
       ],
       events: [
         { at: at(d(-3), '11:05'), kind: 'created', by: 'you' },
         { at: at(d(-1), '16:18'), kind: 'arrived', by: 'warehouse' },
         { at: at(d(-1), '16:40'), kind: 'qc_started', by: 'warehouse' },
-        { at: at(d(-1), '18:02'), kind: 'counted', by: 'warehouse', note: { en: 'Seven crates leaking at the seal, set aside in the chiller.', ar: 'سبعة صناديق فيها تسريب عند الختم، تم عزلها في غرفة التبريد.' } },
+        {
+          at: at(d(-1), '18:02'),
+          kind: 'counted',
+          by: 'warehouse',
+          note: {
+            en: 'Seven crates leaking at the seal, set aside in the chiller.',
+            ar: 'سبعة صناديق فيها تسريب عند الختم، تم عزلها في غرفة التبريد.',
+          },
+        },
       ],
     },
     {
@@ -76,7 +101,9 @@ export function seed(today: string): Inbound[] {
       arrival: { date: d(0), slot: '14:00' },
       transport: 'sirdab',
       status: 'in_transit',
-      lines: [{ skuId: 'cup-12', expected: 160, plan: { received: 150, damaged: 2, recountFound: 10 } }],
+      lines: [
+        { skuId: 'cup-12', expected: 160, plan: { received: 150, damaged: 2, recountFound: 10 } },
+      ],
       events: [
         { at: at(d(-2), '13:44'), kind: 'created', by: 'you' },
         { at: at(d(0), '11:15'), kind: 'in_transit', by: 'warehouse' },
@@ -147,8 +174,24 @@ export function seed(today: string): Inbound[] {
         { at: at(d(-8), '08:12'), kind: 'arrived', by: 'warehouse' },
         { at: at(d(-8), '08:40'), kind: 'qc_started', by: 'warehouse' },
         { at: at(d(-8), '09:55'), kind: 'counted', by: 'warehouse' },
-        { at: at(d(-8), '11:20'), kind: 'disputed', by: 'you', note: { en: 'Supplier packing list shows 120 cartons. Please recount pallet 2.', ar: 'قائمة التعبئة من المورد فيها ١٢٠ كرتون. نرجو إعادة عد الطبلية رقم ٢.' } },
-        { at: at(d(-7), '10:05'), kind: 'recounted', by: 'warehouse', note: { en: 'Recount confirms 118. Two cartons were never loaded; photos of the seal attached to the supplier claim.', ar: 'إعادة العد تؤكد ١١٨. كرتونين ما تم تحميلهم أصلاً، وأرفقنا صور الختم لمطالبة المورد.' } },
+        {
+          at: at(d(-8), '11:20'),
+          kind: 'disputed',
+          by: 'you',
+          note: {
+            en: 'Supplier packing list shows 120 cartons. Please recount pallet 2.',
+            ar: 'قائمة التعبئة من المورد فيها ١٢٠ كرتون. نرجو إعادة عد الطبلية رقم ٢.',
+          },
+        },
+        {
+          at: at(d(-7), '10:05'),
+          kind: 'recounted',
+          by: 'warehouse',
+          note: {
+            en: 'Recount confirms 118. Two cartons were never loaded; photos of the seal attached to the supplier claim.',
+            ar: 'إعادة العد تؤكد ١١٨. كرتونين ما تم تحميلهم أصلاً، وأرفقنا صور الختم لمطالبة المورد.',
+          },
+        },
         { at: at(d(-7), '10:30'), kind: 'accepted', by: 'you' },
         { at: at(d(-7), '10:30'), kind: 'received', by: 'warehouse' },
         { at: at(d(-7), '14:10'), kind: 'put_away', by: 'warehouse' },

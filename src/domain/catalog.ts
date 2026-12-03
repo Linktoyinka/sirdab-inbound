@@ -3,7 +3,11 @@ import type { Sku, Supplier, Warehouse } from './types';
 export const MERCHANT = { en: 'Bunn and Tamr Trading', ar: 'مؤسسة بن وتمر التجارية' };
 
 export const WAREHOUSES: Warehouse[] = [
-  { id: 'ruh-sulay', name: { en: 'Riyadh, Al Sulay', ar: 'الرياض، السلي' }, temps: ['dry', 'ambient'] },
+  {
+    id: 'ruh-sulay',
+    name: { en: 'Riyadh, Al Sulay', ar: 'الرياض، السلي' },
+    temps: ['dry', 'ambient'],
+  },
   {
     id: 'jed-khumra',
     name: { en: 'Jeddah, Al Khumra', ar: 'جدة، الخمرة' },

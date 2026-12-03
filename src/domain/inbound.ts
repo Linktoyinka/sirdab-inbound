@@ -52,7 +52,14 @@ export function summarise(lines: Line[]): Summary {
 // ---------- lifecycle ----------
 
 /** The steps a merchant sees, in order. needs_review and recount sit inside quality check. */
-export const STEPS: Status[] = ['scheduled', 'in_transit', 'arrived', 'under_qc', 'received', 'put_away'];
+export const STEPS: Status[] = [
+  'scheduled',
+  'in_transit',
+  'arrived',
+  'under_qc',
+  'received',
+  'put_away',
+];
 
 export function stepIndex(status: Status): number {
   if (status === 'needs_review' || status === 'recount') return STEPS.indexOf('under_qc');
@@ -77,8 +84,7 @@ export function matches(inb: Inbound, f: Filter): boolean {
 }
 
 /** The warehouse side can move this inbound on. */
-export const canAdvance = (s: Status) =>
-  !['needs_review', 'put_away', 'cancelled'].includes(s);
+export const canAdvance = (s: Status) => !['needs_review', 'put_away', 'cancelled'].includes(s);
 
 // ---------- booking ----------
 
@@ -285,7 +291,11 @@ export function advance(inb: Inbound, now: string): Inbound {
       const next = { ...inb, lines };
       const kind = inb.status === 'under_qc' ? 'counted' : 'recounted';
       if (hasDiscrepancy(next))
-        return { ...next, status: 'needs_review', events: [...inb.events, ev(now, kind, 'warehouse')] };
+        return {
+          ...next,
+          status: 'needs_review',
+          events: [...inb.events, ev(now, kind, 'warehouse')],
+        };
       return {
         ...next,
         status: 'received',
@@ -322,7 +332,11 @@ export function reducer(state: Inbound[], a: Action): Inbound[] {
         };
       case 'cancel':
         if (inb.status !== 'scheduled') return inb;
-        return { ...inb, status: 'cancelled', events: [...inb.events, ev(a.at, 'cancelled', 'you')] };
+        return {
+          ...inb,
+          status: 'cancelled',
+          events: [...inb.events, ev(a.at, 'cancelled', 'you')],
+        };
     }
   });
 }
