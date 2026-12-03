@@ -296,6 +296,8 @@
   }
 
   .ref {
+    display: block;
     padding-inline-start: 32px;
+    white-space: nowrap;
   }
 }
