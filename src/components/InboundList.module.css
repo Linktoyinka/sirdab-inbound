@@ -209,6 +209,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.unitsLabel {
+  display: none;
+}
+
 .empty {
   padding: 40px;
   text-align: center;
@@ -280,6 +284,10 @@
   .units {
     grid-column: 1 / -1;
     text-align: start !important;
+  }
+
+  .unitsLabel {
+    display: inline;
   }
 
   .units .pallets {

@@ -148,6 +148,7 @@ export function InboundList({
                   </td>
                   <td className={`${s.num} ${s.units}`}>
                     {num(units(i.lines))}
+                    <span className={s.unitsLabel}> {t.list.cols.units}</span>
                     <span className={s.pallets}>{t.list.pallets(num(pallets(i.lines)))}</span>
                   </td>
                   <td className={s.statusCell}>

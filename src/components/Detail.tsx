@@ -29,7 +29,7 @@ export function Detail({
   notify: (msg: string) => void;
   onBack: () => void;
 }) {
-  const { t, pick, num, day, time, digits } = useI18n();
+  const { t, pick, num, time, when } = useI18n();
   const [disputing, setDisputing] = useState(false);
   const [reason, setReason] = useState('');
   const [reasonError, setReasonError] = useState(false);
@@ -83,7 +83,7 @@ export function Detail({
           <span aria-hidden="true"> · </span>
           {pick(warehouse(inb.warehouseId).name)}
           <span aria-hidden="true"> · </span>
-          {day(inb.arrival.date)}, {digits(inb.arrival.slot)}
+          {when(inb.arrival.date, inb.arrival.slot)}
         </p>
       </header>
 
@@ -278,9 +278,7 @@ export function Detail({
               </div>
               <div>
                 <dt>{t.detail.arrival}</dt>
-                <dd>
-                  {day(inb.arrival.date)}, {digits(inb.arrival.slot)}
-                </dd>
+                <dd>{when(inb.arrival.date, inb.arrival.slot)}</dd>
               </div>
               <div>
                 <dt>{t.detail.load}</dt>

@@ -31,7 +31,7 @@ export function NewInbound({
   onCancel: () => void;
   onCreate: (inb: Inbound, message: string) => void;
 }) {
-  const { t, pick, num, day, digits, lang } = useI18n();
+  const { t, pick, num, digits, lang, when } = useI18n();
   const [d, setD] = useState<Draft>(emptyDraft);
   const [tried, setTried] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
@@ -63,7 +63,7 @@ export function NewInbound({
       return;
     }
     const inb = fromDraft(d, newId(), new Date().toISOString());
-    onCreate(inb, t.form.booked(inb.id, `${day(inb.arrival.date)}, ${digits(inb.arrival.slot)}`));
+    onCreate(inb, t.form.booked(inb.id, when(inb.arrival.date, inb.arrival.slot)));
   };
 
   const ErrorText = ({ field }: { field: Problem['field'] }) => {
@@ -332,7 +332,7 @@ export function NewInbound({
             </div>
             <div>
               <dt>{t.detail.arrival}</dt>
-              <dd>{d.date && d.slot ? `${day(d.date)}, ${digits(d.slot)}` : '–'}</dd>
+              <dd>{d.date && d.slot ? when(d.date, d.slot) : '–'}</dd>
             </div>
           </dl>
           <div className={s.submit}>

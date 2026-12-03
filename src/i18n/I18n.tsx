@@ -16,6 +16,8 @@ export interface I18n {
   digits: (s: string) => string;
   /** A calendar day, such as "Thu 3 Dec". */
   day: (day: string) => string;
+  /** An arrival day and dock slot, such as "Thu 3 Dec, 08:00". */
+  when: (day: string, slot: string) => string;
   /** A timestamp, such as "3 Dec, 10:32". */
   time: (iso: string) => string;
 }
@@ -42,6 +44,8 @@ export function makeI18n(lang: Lang): I18n {
       lang === 'ar' ? str.replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)] ?? d) : str,
     day: (d) => df.format(parseDay(d)),
     time: (iso) => tf.format(new Date(iso)),
+    when: (d, slot) =>
+      `${df.format(parseDay(d))}${lang === 'ar' ? '، ' : ', '}${lang === 'ar' ? slot.replace(/\d/g, (x) => '٠١٢٣٤٥٦٧٨٩'[Number(x)] ?? x) : slot}`,
   };
 }
 
