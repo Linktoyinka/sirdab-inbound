@@ -37,7 +37,9 @@ export function NewInbound({
   const formRef = useRef<HTMLFormElement>(null);
 
   const problems = validate(d, today, inbounds);
-  const shown = tried ? problems : [];
+  // Conflicts between choices show at once; missing fields wait for the first submit.
+  const LIVE = ['mixedTemps', 'warehouseTemp', 'duplicate', 'slotFull'];
+  const shown = tried ? problems : problems.filter((p) => LIVE.includes(p.code));
   const errorsFor = (field: Problem['field']) => shown.filter((p) => p.field === field);
   const invalid = (field: Problem['field']) => errorsFor(field).length > 0 || undefined;
 
