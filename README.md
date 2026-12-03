@@ -16,7 +16,9 @@ Concept build. Sample data. Not affiliated with Sirdab.
   - storage starts the day after booking;
   - one truck carries one temperature class;
   - the warehouse stores that class.
-    Pallets are worked out per SKU.
+
+  Pallets are worked out per SKU.
+
 - **Arabic, right to left.** The whole portal mirrors. Numbers use Arabic-Indic digits and dates stay Gregorian, as on sirdab.co. The language choice is remembered.
 - **Warehouse side (demo).** A button records the next step the warehouse team would take, so the full flow can be walked through: on the way, arrived, quality check, counted, received, put away.
 
